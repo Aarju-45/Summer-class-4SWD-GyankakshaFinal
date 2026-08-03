@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gyan Kaksha — Books</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <!-- ===================== SIDEBAR ===================== -->
+      <div class="sidebar">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">☙</span>
+          <span class="brand-text">Gyan Kaksha</span>
+        </a>
+
+        <div class="sidebar-nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="books.html" class="nav-link active">Books</a>
+          <a href="returned-borrow.html" class="nav-link">Returned / Borrow</a>
+          <a href="members.html" class="nav-link">Members</a>
+        </div>
+
+        <div class="sidebar-footer">
+          <span class="admin-pill">Admin</span>
+          <a href="login.html" class="btn btn-ghost">Log in</a>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <div class="toolbar">
+          <div class="search-field">
+            <span class="search-icon">&#128269;</span>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search by title..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="filter-field">
+            <label for="author-filter">Author</label>
+            <select id="author-filter">
+              <option value="all">All authors</option>
+              <option value="laxmi-prasad-devkota">Laxmi Prasad Devkota</option>
+              <option value="parijat">Parijat</option>
+              <option value="lil-bahadur-chettri">Lil Bahadur Chettri</option>
+              <option value="bp-koirala">B.P. Koirala</option>
+              <option value="buddhisagar">Buddhisagar</option>
+              <option value="narayan-wagle">Narayan Wagle</option>
+              <option value="amar-neupane">Amar Neupane</option>
+              <option value="krishna-dharabasi">Krishna Dharabasi</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="genre-filter">Genre</label>
+            <select id="genre-filter">
+              <option value="all">All genres</option>
+              <option value="fiction">Fiction</option>
+              <option value="poetry">Poetry</option>
+              <option value="war-fiction">War Fiction</option>
+            </select>
+          </div>
+
+          <a href="add-book.html" class="btn btn-primary add-book-btn"
+            >+ Add Book</a
+          >
+        </div>
+
+        <p class="legend">
+          <span class="legend-swatch"></span> Highlighted cards have fewer than
+          5 copies in stock.
+        </p>
+
+        <div class="book-grid">
+          <div
+            class="book-card"
+            data-author="laxmi-prasad-devkota"
+            data-genre="poetry"
+          >
+            <img
+              class="book-cover"
+              src="images/Muna_Madan.jpg"
+              alt="Cover of Muna Madan"
+            />
+            <div class="book-info">
+              <h3 class="book-title">Muna Madan</h3>
+              <p class="book-meta">by Laxmi Prasad Devkota · Poetry</p>
+              <p class="book-desc">
+                A widely loved narrative poem following a Kathmandu trader's
+                journey to Lhasa and the wife he leaves behind.
+              </p>
+              <div class="book-card-footer">
+                <span class="book-stock">12 in stock</span>
+                <a href="#" class="book-view-link">View details →</a>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="book-card low-stock"
+            data-author="parijat"
+            data-genre="fiction"
+          >
+            <img
+              class="book-cover"
+              src="images/shireeshko-phool.jpg"
+              alt="Cover of Shirishko Phool"
+            />
+            <div class="book-info">
+              <h3 class="book-title">Shirishko Phool</h3>
+              <p class="book-meta">by Parijat · Fiction</p>
+              <p class="book-desc">
+                A disillusioned army officer and a restless young woman drift
+                through loneliness and longing in postwar Kathmandu.
+              </p>
+              <div class="book-card-footer">
+                <span class="book-stock">3 in stock</span>
+              </div>
+              <a href="#" class="book-view-link">View details →</a>
+            </div>
+          </div>
+
+          <div
+            class="book-card"
+            data-author="lil-bahadur-chettri"
+            data-genre="fiction"
+          >
+            <img
+              class="book-cover"
+              src="images/Basain-book.jpg"
+              alt="Cover of Basain"
+            />
+            <div class="book-info">
+              <h3 class="book-title">Basain</h3>
+              <p class="book-meta">by Lil Bahadur Chettri · Fiction</p>
+              <p class="book-desc">
+                A hill village family struggles with debt and hardship,
+                eventually forced to leave their home in search of a new life.
+              </p>
+              <div class="book-card-footer">
+                <span class="book-stock">8 in stock</span>
+                <a href="#" class="book-view-link">View details →</a>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="book-card low-stock"
+            data-author="bp-koirala"
+            data-genre="fiction"
+          >
+            <img
+              class="book-cover"
+              src="images/Sumnima.jpg"
+              alt="Cover of Sumnima"
+            />
+            <div class="book-info">
+              <h3 class="book-title">Sumnima</h3>
+              <p class="book-meta">by B.P. Koirala · Fiction</p>
+              <p class="book-desc">
+                A Kirat woman and a Brahmin man fall in love across a divide
+                between nature and scripture in the eastern hills.
+              </p>
+              <div class="book-card-footer">
+                <span class="book-stock">2 in stock</span>
+                <span class="low-stock-stamp">Low stock</span>
+              </div>
+              <a href="#" class="book-view-link">View details →</a>
+            </div>
+          </div>
+
+          <div class="book-card" data-author="buddhisagar" data-genre="fiction">
+            <img
+              class="book-cover"
+              src="/firstprogress/images/Karnali Blues.jpg"
+              alt="Cover of Karnali Blues"
+            />
+            <div class="book-info">
+              <h3 class="book-title">Karnali Blues</h3>
+              <p class="book-meta">by Buddhisagar · Fiction</p>
+              <p class="book-desc">
+                A father and son navigate love and distance in a village along
+                the Karnali river, told through a boy's coming of age.
+              </p>
+              <div class="book-card-footer">
+                <span class="book-stock">6 in stock</span>
+                <a href="#" class="book-view-link">View details →</a>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="book-card low-stock"
+            data-author="narayan-wagle"
+            data-genre="war-fiction"
+          >
+            <img
+              class="book-cover"
+              src="images/palpasa_cafe.jpg"
+              alt="Cover of Palpasa Cafe"
+            />
+            <div class="book-info">
+              <h3 class="book-title">Palpasa Cafe</h3>
+              <p class="book-meta">by Narayan Wagle · War Fiction</p>
+              <p class="book-desc">
+                An artist and a photographer's relationship unfolds against the
+                backdrop of Nepal's civil conflict.
+              </p>
+              <div class="book-card-footer">
+                <span class="book-stock">0 in stock</span>
+                <span class="low-stock-stamp">Low stock</span>
+              </div>
+              <a href="#" class="book-view-link">View details →</a>
+            </div>
+          </div>
+
+          <div
+            class="book-card"
+            data-author="amar-neupane"
+            data-genre="fiction"
+          >
+            <img
+              class="book-cover"
+              src="images/seto-dharti.jpg"
+              alt="Cover of Seto Dharti"
+            />
+            <div class="book-info">
+              <h3 class="book-title">Seto Dharti</h3>
+              <p class="book-meta">by Amar Neupane · Fiction</p>
+              <p class="book-desc">
+                Follows a young widow's life inside a restrictive joint family
+                in early twentieth-century Nepal.
+              </p>
+              <div class="book-card-footer">
+                <span class="book-stock">9 in stock</span>
+                <a href="#" class="book-view-link">View details →</a>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="book-card low-stock"
+            data-author="krishna-dharabasi"
+            data-genre="fiction"
+          >
+            <img
+              class="book-cover"
+              src="images/Radha.jpg"
+              alt="Cover of Radha"
+            />
+            <div class="book-info">
+              <h3 class="book-title">Radha</h3>
+              <p class="book-meta">by Krishna Dharabasi · Fiction</p>
+              <p class="book-desc">
+                Reimagines the story of Radha and Krishna through a woman's
+                voice, exploring devotion, longing, and identity.
+              </p>
+              <div class="book-card-footer">
+                <span class="book-stock">4 in stock</span>
+                <span class="low-stock-stamp">Low stock</span>
+              </div>
+              <a href="#" class="book-view-link">View details →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Gyan Kaksha Library. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

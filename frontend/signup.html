@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gyan Kaksha — Sign Up</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="auth-body">
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <a href="index.html" class="brand brand-dark">
+          <span class="brand-mark">☙</span>
+          <span class="brand-text">Gyan Kaksha</span>
+        </a>
+
+        <h1 class="auth-heading">Create Your Account</h1>
+        <p class="auth-sub">Sign up to borrow books and track your reading.</p>
+
+        <form class="auth-form" id="signup-form">
+          <div class="form-group">
+            <label for="first-name">First Name</label>
+            <input type="text" id="first-name" name="first-name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="last-name">Last Name</label>
+            <input type="text" id="last-name" name="last-name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="signup-email">Email</label>
+            <input type="email" id="signup-email" name="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone-number">Phone Number</label>
+            <input type="tel" id="phone-number" name="phone-number" required />
+          </div>
+
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <input type="password" id="signup-password" name="password" required />
+          </div>
+
+          <button type="submit" class="btn-auth">Register</button>
+        </form>
+
+        <p class="auth-links">
+          Already have an account? <a href="login.html">Log in here.</a>
+        </p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+  </body>
+</html>

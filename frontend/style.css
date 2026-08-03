@@ -1,0 +1,775 @@
+/* =========================================================
+   GYAN KAKSHA — style.css
+   Basic CSS: variables, flexbox, grid, rem/em units.
+   ========================================================= */
+
+:root {
+  --color-forest: #2f4a3e;
+  --color-forest-light: #47637a;
+  --color-paper: #f6f1e4;
+  --color-card: #fffdf7;
+  --color-brass: #b8862f;
+  --color-rust: #a63d2f;
+  --color-ink: #23291f;
+  --color-line: #ddd2ac;
+
+  --radius: 0.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Inter", Arial, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Fraunces", Georgia, serif;
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 15rem;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  flex-shrink: 0;
+  background-color: var(--color-forest);
+  color: white;
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "Fraunces", serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 2rem;
+}
+
+.brand-mark {
+  color: var(--color-brass);
+  font-size: 1.4rem;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.nav-link {
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius);
+  color: #d9d2bd;
+  font-size: 0.95rem;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  background-color: var(--color-forest-light);
+  color: white;
+}
+
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.admin-pill {
+  font-size: 0.75rem;
+  background-color: var(--color-forest-light);
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  color: #d9d2bd;
+  text-align: center;
+}
+
+.user-greeting {
+  font-size: 0.85rem;
+  color: #d9d2bd;
+  text-align: center;
+  margin: 0;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  text-align: center;
+}
+
+.btn-ghost {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: white;
+}
+
+.btn-ghost:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-primary {
+  background-color: var(--color-brass);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #a37728;
+}
+
+/* "See all books" button used on the Home page — same shape as .btn,
+   but styled to sit on the light background instead of the dark sidebar */
+.btn-ghost-dark {
+  border-color: var(--color-forest);
+  color: var(--color-forest);
+}
+
+.btn-ghost-dark:hover {
+  background-color: var(--color-forest);
+  color: white;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 15rem;
+  padding: 2rem 2.5rem 4rem;
+  max-width: 62rem;
+}
+
+.banner {
+  width: 100%;
+  height: 20rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 1.5rem 0 2rem;
+}
+
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.page-intro {
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+  margin: 0 0 0.5rem;
+}
+
+.page-intro h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.page-sub {
+  color: #5b5b50;
+  margin: 0;
+  max-width: 34rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.search-field {
+  position: relative;
+  flex: 1 1 14rem;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.95rem;
+  opacity: 0.6;
+}
+
+#search-input {
+  width: 100%;
+  padding: 0.6rem 0.75rem 0.6rem 2.2rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-family: "Inter", sans-serif;
+}
+
+#search-input:focus {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 1px;
+}
+
+.filter-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-field label {
+  font-size: 0.85rem;
+  color: #5b5b50;
+}
+
+#genre-filter,
+#author-filter {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  background-color: white;
+}
+
+.add-book-btn {
+  margin-left: auto;
+}
+
+/* ---------- Legend line ---------- */
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #5b5b50;
+  margin: 0 0 1.5rem;
+}
+
+.legend-swatch {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 0.2rem;
+  background-color: var(--color-rust);
+  display: inline-block;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.book-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.book-cover {
+  width: 5rem;
+  height: 7rem;
+  object-fit: cover;
+  border-radius: 0.3rem;
+  background-color: #ece3c9;
+  flex-shrink: 0;
+}
+
+.book-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.book-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.book-meta {
+  font-size: 0.8rem;
+  color: var(--color-brass);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+/* Solid filled box so the genre visually stands apart from the
+   author name next to it, instead of sharing the same style. */
+.genre-badge {
+  display: inline-block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: white;
+  background-color: var(--color-forest);
+  padding: 0.15rem 0.55rem;
+  border-radius: 0.3rem;
+  margin-left: 0.4rem;
+}
+
+.book-desc {
+  font-size: 0.85rem;
+  color: #5b5b50;
+  margin: 0.2rem 0 0;
+  line-height: 1.5;
+}
+
+.book-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+.book-stock {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.book-view-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-forest);
+  border-bottom: 1px solid var(--color-forest);
+}
+
+.book-card.low-stock {
+  border-color: var(--color-rust);
+  background-color: #fdf3f0;
+}
+
+.book-card.low-stock .book-stock {
+  color: var(--color-rust);
+}
+
+.low-stock-stamp {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-rust);
+  border: 1px solid var(--color-rust);
+  border-radius: 0.25rem;
+  padding: 0.1rem 0.4rem;
+}
+
+/* ---------- Hero section on the Home page ---------- */
+.hero-section {
+  text-align: center;
+  max-width: 40rem;
+  margin: 1rem auto 2rem;
+  padding: 1rem 1rem 0;
+}
+
+.hero-heading {
+  font-size: 2.75rem;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+}
+
+/* Two-tone heading: the highlighted word gets a brass-to-forest gradient,
+   the same way the reference design colors part of its headline. */
+.accent-text {
+  background: linear-gradient(90deg, var(--color-brass), var(--color-forest));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-sub {
+  color: #5b5b50;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 0 0 1.75rem;
+}
+
+.hero-cta {
+  padding: 0.75rem 1.75rem;
+  font-size: 1rem;
+}
+
+/* ---------- Features section on the Home page ---------- */
+.features-section {
+  margin: 2.5rem 0 2rem;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.feature-icon {
+  font-size: 1.75rem;
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+
+.feature-item h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-family: "Inter", sans-serif;
+  margin: 0 0 0.6rem;
+}
+
+.feature-item p {
+  color: #5b5b50;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin: 0 0 0.5rem;
+}
+
+.feature-tagline {
+  font-style: italic;
+  color: var(--color-brass);
+}
+
+/* ---------- Home page book row: cover + title only, side by side ---------- */
+.home-book-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 2.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.home-card {
+  flex: 0 0 auto;
+  width: 11rem;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.6rem;
+}
+
+.home-cover {
+  width: 100%;
+  height: 15rem;
+}
+
+.home-title {
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+/* ---------- "See all books" section on the Home page ---------- */
+.see-more-wrap {
+  text-align: center;
+  margin: 2rem 0 1rem;
+}
+
+/* ---------- Placeholder text (used on any simple text-only page) ---------- */
+.placeholder-page {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 3rem 2rem;
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.placeholder-page h1 {
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.placeholder-page p {
+  color: #5b5b50;
+  max-width: 30rem;
+  margin: 0 auto;
+}
+
+/* ---------- Data tables (Members page, Returned/Borrow page) ---------- */
+.table-wrap {
+  overflow-x: auto;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 40rem;
+}
+
+.data-table th {
+  text-align: left;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-brass);
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--color-line);
+  background-color: #f6f1e4;
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 0.9rem;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+  background-color: #faf6ea;
+}
+
+.status-badge {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.status-active,
+.status-returned {
+  background-color: #eef5ef;
+  color: var(--color-forest);
+  border: 1px solid var(--color-forest);
+}
+
+.status-borrowed {
+  background-color: #fdf6ea;
+  color: var(--color-brass);
+  border: 1px solid var(--color-brass);
+}
+
+.status-overdue,
+.status-inactive {
+  background-color: #fdf3f0;
+  color: var(--color-rust);
+  border: 1px solid var(--color-rust);
+}
+
+/* ---------- Footer (appears on every page) ---------- */
+.site-footer {
+  margin-left: 15rem;
+  padding: 1.5rem 2.5rem;
+  border-top: 1px solid var(--color-line);
+  color: #5b5b50;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ---------- Login / Sign Up pages ---------- */
+.auth-body {
+  background-color: var(--color-paper);
+}
+
+.auth-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.auth-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 26rem;
+}
+
+.brand-dark {
+  color: var(--color-forest);
+  margin-bottom: 1.5rem;
+}
+
+.auth-heading {
+  font-size: 1.6rem;
+  margin: 0 0 0.4rem;
+}
+
+.auth-sub {
+  color: #5b5b50;
+  font-size: 0.9rem;
+  margin: 0 0 1.75rem;
+}
+
+/* ---------- Shared form field styles ---------- */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  background-color: white;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 1px;
+}
+
+.btn-auth {
+  width: 100%;
+  padding: 0.85rem;
+  background-color: var(--color-brass);
+  color: white;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+}
+
+.btn-auth:hover {
+  background-color: #a37728;
+}
+
+.auth-links {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #5b5b50;
+}
+
+.auth-links a {
+  color: var(--color-forest);
+  font-weight: 600;
+}
+
+.auth-links a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Add Book page ---------- */
+.form-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 2rem;
+  max-width: 30rem;
+}
+
+@media (max-width: 48em) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
+  .site-footer {
+    margin-left: 0;
+  }
+
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .add-book-btn {
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .hero-heading {
+    font-size: 2rem;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}

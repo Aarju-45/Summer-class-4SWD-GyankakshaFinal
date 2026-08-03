@@ -1,0 +1,16 @@
+{
+  "name": "gyan-kaksha-backend",
+  "version": "1.0.0",
+  "description": "Node.js + SQLite backend for the Gyan Kaksha library site",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --experimental-sqlite server.js"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.14.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.3"
+  }
+}

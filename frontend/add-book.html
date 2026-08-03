@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gyan Kaksha — Add Book</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+
+      <!-- ===================== SIDEBAR ===================== -->
+      <div class="sidebar">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">☙</span>
+          <span class="brand-text">Gyan Kaksha</span>
+        </a>
+
+        <div class="sidebar-nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="books.html" class="nav-link active">Books</a>
+          <a href="returned-borrow.html" class="nav-link">Returned / Borrow</a>
+          <a href="members.html" class="nav-link">Members</a>
+        </div>
+
+        <div class="sidebar-footer">
+          <span class="admin-pill">Admin</span>
+          <a href="login.html" class="btn btn-ghost">Log in</a>
+        </div>
+      </div>
+
+      <!-- ===================== MAIN CONTENT ===================== -->
+      <div class="main-content">
+        <div class="page-intro">
+          <p class="eyebrow">Books</p>
+          <h1>Add a New Book</h1>
+          <p class="page-sub">Fill in the details below to add a new title to the catalog.</p>
+        </div>
+
+        <div class="form-card">
+          <form id="add-book-form">
+            <div class="form-group">
+              <label for="book-title">Title</label>
+              <input type="text" id="book-title" required />
+            </div>
+
+            <div class="form-group">
+              <label for="book-author">Author</label>
+              <input type="text" id="book-author" required />
+            </div>
+
+            <div class="form-group">
+              <label for="book-genre">Genre</label>
+              <select id="book-genre" required>
+                <option value="" disabled selected>Select a genre</option>
+                <option value="fiction">Fiction</option>
+                <option value="poetry">Poetry</option>
+                <option value="war-fiction">War Fiction</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="book-stock">Number of Copies</label>
+              <input type="number" id="book-stock" min="0" required />
+            </div>
+
+            <div class="form-group">
+              <label for="book-cover">Cover Image Path (optional)</label>
+              <input type="text" id="book-cover" placeholder="e.g. images/my-book.jpg" />
+            </div>
+
+            <div class="form-group">
+              <label for="book-desc">Short Description</label>
+              <textarea id="book-desc" rows="3" required></textarea>
+            </div>
+
+            <button type="submit" class="btn-auth">Add Book</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer">
+      <p>&copy; 2026 Gyan Kaksha Library. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

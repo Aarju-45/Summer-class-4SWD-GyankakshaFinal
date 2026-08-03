@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gyan Kaksha — Home</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+
+      
+      <div class="sidebar">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">☙</span>
+          <span class="brand-text">Gyan Kaksha</span>
+        </a>
+
+        <div class="sidebar-nav">
+          <a href="index.html" class="nav-link active">Home</a>
+          <a href="books.html" class="nav-link">Books</a>
+          <a href="returned-borrow.html" class="nav-link">Book Status</a>
+          <a href="members.html" class="nav-link">Members</a>
+        </div>
+
+        <div class="sidebar-footer">
+          <span class="admin-pill">Admin</span>
+          <a href="login.html" class="btn btn-ghost">Log in</a>
+        </div>
+      </div>
+
+      
+      <div class="main-content">
+        <!-- Search & filter toolbar -->
+        <div class="toolbar">
+          <div class="search-field">
+            <span class="search-icon">&#128269;</span>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search by title..."
+              autocomplete="off"
+            />
+          </div>
+
+          <a href="books.html" class="btn btn-primary add-book-btn">+ Add Book</a>
+        </div>
+
+        
+        <section class="hero-section">
+          <p class="eyebrow">Your Library Companion</p>
+          <h1 class="hero-heading">Discover <span class="accent-text">Every Story</span></h1>
+          <p class="hero-sub">
+            Search, browse, and track our full collection of Nepali
+            literature — from timeless classics to contemporary voices —
+            all in one place.
+          </p>
+          <a href="books.html" class="btn btn-primary hero-cta">Browse the Collection</a>
+        </section>
+
+        <!-- Banner photo -->
+        <div class="banner">
+          <img
+            src="https://images.pexels.com/photos/28845804/pexels-photo-28845804.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200"
+            alt="Library bookshelves"
+          />
+        </div>
+
+        
+        <section class="features-section">
+          <div class="features-grid">
+            <div class="feature-item">
+              <span class="feature-icon">&#128269;</span>
+              <h3>Browse &amp; Search</h3>
+              <p>Find any title instantly by name, author, or genre.</p>
+              <p class="feature-tagline">Discover faster.</p>
+            </div>
+
+            <div class="feature-item">
+              <span class="feature-icon">&#128218;</span>
+              <h3>Know What's In Stock</h3>
+              <p>See exactly how many copies are available before you visit.</p>
+              <p class="feature-tagline">Never guess again.</p>
+            </div>
+
+            <div class="feature-item">
+              <span class="feature-icon">&#128260;</span>
+              <h3>Track Borrow &amp; Return</h3>
+              <p>Keep tabs on what's checked out and what's back on the shelf.</p>
+              <p class="feature-tagline">Stay organized.</p>
+            </div>
+          </div>
+        </section>
+
+    
+        <div class="home-book-row">
+          <div class="book-card home-card">
+            <img
+              class="book-cover home-cover"
+              src="images/Muna_Madan.jpg"
+              alt="Cover of Muna Madan"
+            />
+            <h3 class="book-title home-title">Muna Madan</h3>
+          </div>
+
+          <div class="book-card home-card">
+            <img
+              class="book-cover home-cover"
+              src="images/shireeshko-phool.jpg"
+              alt="Cover of Shirishko Phool"
+            />
+            <h3 class="book-title home-title">Shirishko Phool</h3>
+          </div>
+
+          <div class="book-card home-card">
+            <img
+              class="book-cover home-cover"
+              src="images/Basain-book.jpg"
+              alt="Cover of Basain"
+            />
+            <h3 class="book-title home-title">Basain</h3>
+          </div>
+
+          <div class="book-card home-card">
+            <img
+              class="book-cover home-cover"
+              src="images/Sumnima.jpg"
+              alt="Cover of Sumnima"
+            />
+            <h3 class="book-title home-title">Sumnima</h3>
+          </div>
+        </div>
+
+        
+        <div class="see-more-wrap">
+          <a href="books.html" class="btn btn-ghost-dark">See all books →</a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Gyan Kaksha Library. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
