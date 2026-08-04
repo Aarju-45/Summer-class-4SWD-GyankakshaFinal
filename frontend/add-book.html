@@ -40,7 +40,7 @@
       <div class="main-content">
         <div class="page-intro">
           <p class="eyebrow">Books</p>
-          <h1>Add a New Book</h1>
+          <h1 id="book-form-heading">Add a New Book</h1>
           <p class="page-sub">Fill in the details below to add a new title to the catalog.</p>
         </div>
 
@@ -53,7 +53,9 @@
 
             <div class="form-group">
               <label for="book-author">Author</label>
-              <input type="text" id="book-author" required />
+              <select id="book-author" required>
+                <option value="" disabled selected>Select an author</option>
+              </select>
             </div>
 
             <div class="form-group">
@@ -72,8 +74,8 @@
             </div>
 
             <div class="form-group">
-              <label for="book-cover">Cover Image Path (optional)</label>
-              <input type="text" id="book-cover" placeholder="e.g. images/my-book.jpg" />
+              <label for="book-cover-file">Cover Image (optional)</label>
+              <input type="file" id="book-cover-file" accept="image/jpeg,image/png,image/webp,image/gif" />
             </div>
 
             <div class="form-group">
@@ -81,7 +83,7 @@
               <textarea id="book-desc" rows="3" required></textarea>
             </div>
 
-            <button type="submit" class="btn-auth">Add Book</button>
+            <button type="submit" class="btn-auth" id="book-form-submit">Add Book</button>
           </form>
         </div>
       </div>

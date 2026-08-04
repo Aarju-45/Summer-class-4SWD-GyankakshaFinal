@@ -1,0 +1,4 @@
+const { execute } = require("../database");
+async function list(req,res){const where=req.user.role==="admin"?"":"WHERE l.user_id=?";const args=req.user.role==="admin"?[]:[req.user.id];res.json((await execute(`SELECT l.id,l.borrowed_at,l.returned_at,b.title,u.first_name,u.last_name FROM loans l JOIN books b ON b.id=l.book_id JOIN users u ON u.id=l.user_id ${where} ORDER BY l.id DESC`,args)).rows);}
+async function returnBook(req,res){const loan=(await execute("SELECT * FROM loans WHERE id=?",[req.params.id])).rows[0];if(!loan||(req.user.role!=="admin"&&Number(loan.user_id)!==req.user.id))return res.status(404).json({error:"Loan not found."});if(loan.returned_at)return res.status(400).json({error:"This book has already been returned."});await execute("UPDATE loans SET returned_at=CURRENT_TIMESTAMP WHERE id=?",[loan.id]);await execute("UPDATE books SET stock=stock+1 WHERE id=?",[loan.book_id]);res.json({message:"Book returned."});}
+module.exports={list,returnBook};

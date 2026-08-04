@@ -383,6 +383,11 @@ a {
   border-bottom: 1px solid var(--color-forest);
 }
 
+.book-actions { display: flex; gap: 0.7rem; align-items: center; margin-top: 0.4rem; }
+.book-actions button { background: none; padding: 0; cursor: pointer; font-family: inherit; }
+.book-actions button:disabled { opacity: .45; cursor: not-allowed; }
+[hidden] { display: none !important; }
+
 .book-card.low-stock {
   border-color: var(--color-rust);
   background-color: #fdf3f0;

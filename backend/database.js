@@ -1,142 +1,103 @@
-require('dotenv').config();
-const { createClient } = require('@libsql/client');
+require("dotenv").config();
+const path = require("path");
+const { createClient } = require("@libsql/client");
 
- 
+// Use Turso when credentials are supplied; a local database keeps the project
+// runnable for development without any extra setup.
 const db = createClient({
-  url: process.env.TURSO_DATABASE_URL,
+  url: process.env.TURSO_DATABASE_URL || `file:${path.join(__dirname, "gyan-kaksha.db")}`,
   authToken: process.env.TURSO_AUTH_TOKEN,
 });
- 
-async function get(sql, args = []) {
-  const result = await db.execute({ sql, args });
-  return result.rows[0];
-}
- 
-async function all(sql, args = []) {
-  const result = await db.execute({ sql, args });
-  return result.rows;
-}
- 
-async function init(params) {
-  
+
+async function execute(sql, args = []) {
+  return db.execute({ sql, args });
 }
 
-// Create the "books" table if it doesn't exist yet.
-db.exec(`
-  CREATE TABLE IF NOT EXISTS books (
+async function initDatabase() {
+  await execute("PRAGMA foreign_keys = ON");
+
+  await execute(`CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    first_name TEXT NOT NULL,
+    last_name TEXT NOT NULL,
+    email TEXT NOT NULL UNIQUE,
+    phone TEXT,
+    password_hash TEXT NOT NULL,
+    role TEXT NOT NULL DEFAULT 'reader' CHECK(role IN ('admin', 'reader')),
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  )`);
+  await execute(`CREATE TABLE IF NOT EXISTS authors (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE
+  )`);
+  await execute(`CREATE TABLE IF NOT EXISTS genres (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE,
+    slug TEXT NOT NULL UNIQUE
+  )`);
+  await execute(`CREATE TABLE IF NOT EXISTS books (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL,
-    author TEXT NOT NULL,
+    author_name TEXT NOT NULL,
     genre TEXT NOT NULL,
-    stock INTEGER NOT NULL,
+    stock INTEGER NOT NULL DEFAULT 0 CHECK(stock >= 0),
     cover TEXT,
-    description TEXT
-  )
-`);
+    description TEXT,
+    author_id INTEGER REFERENCES authors(id),
+    genre_id INTEGER REFERENCES genres(id)
+  )`);
+  await execute(`CREATE TABLE IF NOT EXISTS loans (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id),
+    book_id INTEGER NOT NULL REFERENCES books(id),
+    borrowed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    returned_at TEXT,
+    UNIQUE(user_id, book_id, returned_at)
+  )`);
+  await execute(`CREATE TABLE IF NOT EXISTS sessions (
+    token TEXT PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id),
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  )`);
 
-// Only add the starter books the FIRST time the table is empty,
-// so we don't duplicate them every time the server restarts.
-const bookCount = db.prepare("SELECT COUNT(*) AS count FROM books").get().count;
-
-if (bookCount === 0) {
-  const insertBook = db.prepare(`
-    INSERT INTO books (title, author, genre, stock, cover, description)
-    VALUES (@title, @author, @genre, @stock, @cover, @description)
-  `);
+  // Upgrade the original book schema in place when an older database exists.
+  const columns = (await execute("PRAGMA table_info(books)")).rows.map((row) => row.name);
+  const additions = [
+    ["author_name", "TEXT"], ["author_id", "INTEGER"], ["genre_id", "INTEGER"]
+  ];
+  for (const [name, type] of additions) {
+    if (!columns.includes(name)) await execute(`ALTER TABLE books ADD COLUMN ${name} ${type}`);
+  }
+  const refreshedColumns = (await execute("PRAGMA table_info(books)")).rows.map((row) => row.name);
+  if (refreshedColumns.includes("author")) {
+    await execute("UPDATE books SET author_name = author WHERE author_name IS NULL OR author_name = ''");
+  }
 
   const starterBooks = [
-    {
-      title: "Muna Madan",
-      author: "Laxmi Prasad Devkota",
-      genre: "poetry",
-      stock: 12,
-      cover: "images/Muna_Madan.jpg",
-      description:
-        "A widely loved narrative poem following a Kathmandu trader's journey to Lhasa and the wife he leaves behind.",
-    },
-    {
-      title: "Shirishko Phool",
-      author: "Parijat",
-      genre: "fiction",
-      stock: 3,
-      cover: "images/shireeshko-phool.jpg",
-      description:
-        "A disillusioned army officer and a restless young woman drift through loneliness and longing in postwar Kathmandu.",
-    },
-    {
-      title: "Basain",
-      author: "Lil Bahadur Chettri",
-      genre: "fiction",
-      stock: 8,
-      cover: "images/Basain-book.jpg",
-      description:
-        "A hill village family struggles with debt and hardship, eventually forced to leave their home in search of a new life.",
-    },
-    {
-      title: "Sumnima",
-      author: "B.P. Koirala",
-      genre: "fiction",
-      stock: 2,
-      cover: "images/Sumnima.jpg",
-      description:
-        "A Kirat woman and a Brahmin man fall in love across a divide between nature and scripture in the eastern hills.",
-    },
-    {
-      title: "Karnali Blues",
-      author: "Buddhisagar",
-      genre: "fiction",
-      stock: 6,
-      cover: "images/Karnali Blues.jpg",
-      description:
-        "A father and son navigate love and distance in a village along the Karnali river, told through a boy's coming of age.",
-    },
-    {
-      title: "Palpasa Cafe",
-      author: "Narayan Wagle",
-      genre: "war-fiction",
-      stock: 0,
-      cover: "images/palpasa_cafe.jpg",
-      description:
-        "An artist and a photographer's relationship unfolds against the backdrop of Nepal's civil conflict.",
-    },
-    {
-      title: "Seto Dharti",
-      author: "Amar Neupane",
-      genre: "fiction",
-      stock: 9,
-      cover: "images/seto-dharti.jpg",
-      description:
-        "Follows a young widow's life inside a restrictive joint family in early twentieth-century Nepal.",
-    },
-    {
-      title: "Radha",
-      author: "Krishna Dharabasi",
-      genre: "fiction",
-      stock: 4,
-      cover: "images/Radha.jpg",
-      description:
-        "Reimagines the story of Radha and Krishna through a woman's voice, exploring devotion, longing, and identity.",
-    },
+    ["Muna Madan", "Laxmi Prasad Devkota", "poetry", 12, "images/Muna_Madan.jpg", "A widely loved narrative poem following a Kathmandu trader's journey to Lhasa and the wife he leaves behind."],
+    ["Shirishko Phool", "Parijat", "fiction", 3, "images/shireeshko-phool.jpg", "A disillusioned army officer and a restless young woman drift through loneliness and longing in postwar Kathmandu."],
+    ["Basain", "Lil Bahadur Chettri", "fiction", 8, "images/Basain-book.jpg", "A hill village family struggles with debt and hardship, eventually forced to leave their home in search of a new life."],
+    ["Sumnima", "B.P. Koirala", "fiction", 2, "images/Sumnima.jpg", "A Kirat woman and a Brahmin man fall in love across a divide between nature and scripture in the eastern hills."],
+    ["Karnali Blues", "Buddhisagar", "fiction", 6, "images/Karnali Blues.jpg", "A father and son navigate love and distance in a village along the Karnali river."],
+    ["Palpasa Cafe", "Narayan Wagle", "war-fiction", 0, "images/palpasa_cafe.jpg", "An artist and a photographer's relationship unfolds against Nepal's civil conflict."],
+    ["Seto Dharti", "Amar Neupane", "fiction", 9, "images/seto-dharti.jpg", "Follows a young widow's life inside a restrictive joint family."],
+    ["Radha", "Krishna Dharabasi", "fiction", 4, "images/Radha.jpg", "Reimagines Radha and Krishna through a woman's voice."]
   ];
+  const count = Number((await execute("SELECT COUNT(*) AS count FROM books")).rows[0].count);
+  if (count === 0) {
+    for (const book of starterBooks) await execute(
+      "INSERT INTO books (title, author_name, genre, stock, cover, description) VALUES (?, ?, ?, ?, ?, ?)", book);
+  }
 
-  starterBooks.forEach(function (book) {
-    insertBook.run(book);
-  });
-
-  console.log(
-    "Seeded the books table with " + starterBooks.length + " starter books.",
-  );
+  const books = (await execute("SELECT id, author_name, genre FROM books")).rows;
+  for (const book of books) {
+    if (!book.author_name || !book.genre) continue;
+    await execute("INSERT OR IGNORE INTO authors (name) VALUES (?)", [book.author_name]);
+    await execute("INSERT OR IGNORE INTO genres (name, slug) VALUES (?, ?)", [book.genre.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()), book.genre]);
+    const author = (await execute("SELECT id FROM authors WHERE name = ?", [book.author_name])).rows[0];
+    const genre = (await execute("SELECT id FROM genres WHERE slug = ?", [book.genre])).rows[0];
+    await execute("UPDATE books SET author_id = ?, genre_id = ? WHERE id = ?", [author.id, genre.id, book.id]);
+  }
 }
-console.log(`Database connected successfully(Turso)`);
 
-async function run(sql, args = []) {
-  const result = await db.execute({ sql, args });
-  return {
-    // Turso returns this as a BigInt — JSON.stringify cannot
-    // serialize BigInt, so convert it to a plain Number here.
-    lastInsertRowid: result.lastInsertRowid != null
-      ? Number(result.lastInsertRowid) : null,
-    changes: result.rowsAffected,
-  };
-}
-module.exports = db;
+module.exports = { db, execute, initDatabase };

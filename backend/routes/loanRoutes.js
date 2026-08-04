@@ -1,0 +1,1 @@
+const router=require("express").Router(); const controller=require("../controllers/loanController"); const {requireUser}=require("../middleware/authMiddleware");router.get("/",requireUser,controller.list);router.post("/:id/return",requireUser,controller.returnBook);module.exports=router;

@@ -1,55 +1,36 @@
-/* =========================================================
-   GYAN KAKSHA — server.js
-   A small Express server that reads/writes the SQLite database.
-   Run with: npm start
-   ========================================================= */
-
+const path = require("path");
 const express = require("express");
 const cors = require("cors");
-const db = require("./database"); // this also creates the table + seeds it
+const { initDatabase } = require("./database");
+const { seedAdmin } = require("./seeders/adminSeeder");
+const authRoutes = require("./routes/authRoutes");
+const bookRoutes = require("./routes/bookRoutes");
+const adminRoutes = require("./routes/adminRoutes");
+const loanRoutes = require("./routes/loanRoutes");
+const { uploadsDirectory } = require("./controllers/bookController");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-// cors() lets your frontend (opened via Live Server on a different
-// port, like 5500) make requests to this server on port 3000.
 app.use(cors());
-
-// This lets Express understand JSON sent in a request body.
 app.use(express.json());
+app.use("/api/auth", authRoutes);
+app.use("/api/books", bookRoutes);
+app.use("/api", adminRoutes);
+app.use("/api/loans", loanRoutes);
+app.use(express.static(path.join(__dirname, "..", "frontend")));
+app.use("/images", express.static(path.join(__dirname, "..", "images")));
+app.use("/uploads", express.static(uploadsDirectory));
 
-/* ---------- GET /api/books — return every book ---------- */
-app.get("/api/books", function (req, res) {
-  const books = db.prepare("SELECT * FROM books ORDER BY id DESC").all();
-  res.json(books);
+app.use((error, req, res, next) => {
+  console.error(error);
+  res.status(500).json({ error: "An unexpected server error occurred." });
 });
 
-/* ---------- POST /api/books — add a new book ---------- */
-app.post("/api/books", function (req, res) {
-  const { title, author, genre, stock, cover, description } = req.body;
+async function start() {
+  await initDatabase();
+  await seedAdmin();
+  app.listen(PORT, () => console.log(`Gyan Kaksha running at http://localhost:${PORT}`));
+}
 
-  if (!title || !author || !genre || stock === undefined) {
-    return res.status(400).json({ error: "Title, author, genre, and stock are required." });
-  }
-
-  const insertBook = db.prepare(`
-    INSERT INTO books (title, author, genre, stock, cover, description)
-    VALUES (@title, @author, @genre, @stock, @cover, @description)
-  `);
-
-  const result = insertBook.run({
-    title: title,
-    author: author,
-    genre: genre,
-    stock: stock,
-    cover: cover || null,
-    description: description || "",
-  });
-
-  const newBook = db.prepare("SELECT * FROM books WHERE id = ?").get(result.lastInsertRowid);
-  res.status(201).json(newBook);
-});
-
-app.listen(PORT, function () {
-  console.log("Gyan Kaksha server running at http://localhost:" + PORT);
-});
+start().catch((error) => { console.error(error); process.exit(1); });

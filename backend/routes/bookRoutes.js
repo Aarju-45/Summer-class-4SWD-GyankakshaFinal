@@ -1,0 +1,2 @@
+const router=require("express").Router(); const controller=require("../controllers/bookController"); const {requireUser,adminOnly}=require("../middleware/authMiddleware");
+router.get("/",controller.list);router.get("/:id",controller.get);router.post("/",requireUser,adminOnly,controller.uploadBookCover,controller.create);router.put("/:id",requireUser,adminOnly,controller.uploadBookCover,controller.update);router.delete("/:id",requireUser,adminOnly,controller.remove);router.post("/:id/borrow",requireUser,controller.borrow);module.exports=router;
