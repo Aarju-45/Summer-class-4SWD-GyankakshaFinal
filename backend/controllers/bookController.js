@@ -1,27 +1,12 @@
 const crypto = require("crypto");
 const path = require("path");
-const fs = require("fs");
 const multer = require("multer");
+const { put } = require("@vercel/blob");
 const { execute } = require("../database");
 const Book = require("../models/bookModel");
 
-const uploadsDirectory = process.env.VERCEL
-  ? path.join("/tmp", "uploads")
-  : path.join(__dirname, "..", "..", "uploads");
-try {
-  fs.mkdirSync(uploadsDirectory, { recursive: true });
-} catch (error) {
-  console.error("Could not create uploads directory:", error.message);
-}
 const upload = multer({
-  storage: multer.diskStorage({
-    destination: uploadsDirectory,
-    filename: (req, file, done) =>
-      done(
-        null,
-        `${Date.now()}-${crypto.randomBytes(8).toString("hex")}${path.extname(file.originalname).toLowerCase()}`,
-      ),
-  }),
+  storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (req, file, done) =>
     done(
@@ -102,17 +87,23 @@ async function saveBook(data, id) {
   );
 }
 function uploadBookCover(req, res, next) {
-  upload.single("coverFile")(req, res, (error) => {
+  upload.single("coverFile")(req, res, async (error) => {
     if (error)
-      return res
-        .status(400)
-        .json({
-          error:
-            error.code === "LIMIT_FILE_SIZE"
-              ? "Cover image must be 5 MB or smaller."
-              : "Please upload a JPG, PNG, WebP, or GIF image.",
-        });
-    if (req.file) req.body.cover = `uploads/${req.file.filename}`;
+      return res.status(400).json({
+        error:
+          error.code === "LIMIT_FILE_SIZE"
+            ? "Cover image must be 5 MB or smaller."
+            : "Please upload a JPG, PNG, WebP, or GIF image.",
+      });
+    if (req.file) {
+      try {
+        const filename = `${Date.now()}-${crypto.randomBytes(8).toString("hex")}${path.extname(req.file.originalname).toLowerCase()}`;
+        const blob = await put(filename, req.file.buffer, { access: "public" });
+        req.body.cover = blob.url;
+      } catch (uploadError) {
+        return res.status(500).json({ error: "Could not upload cover image." });
+      }
+    }
     next();
   });
 }
@@ -158,7 +149,6 @@ async function borrow(req, res) {
   res.status(201).json({ message: "Book borrowed." });
 }
 module.exports = {
-  uploadsDirectory,
   uploadBookCover,
   list,
   get,
